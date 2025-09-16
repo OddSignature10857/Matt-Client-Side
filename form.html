@@ -1,0 +1,450 @@
+<script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --color-bgc: #ddc9bb;
+            --color-textc: #823836;
+            --color-borderc: #823836;
+            --color-button: #823836;
+            --color-button-hover: #823836;
+            --color-secondary: #9c7c8c;
+        }
+
+        .form-container {
+            transition: all 0.3s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .active-form {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .inactive-form {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    </style>
+   <div class="bg-[color:var(--color-bgc)] min-h-screen flex pt-10 items-start justify-center p-4">
+        <div class="max-w-4xl w-full bg-white rounded-xl shadow-lg overflow-hidden">
+            <!-- Tabs -->
+            <div class="flex border-b border-[color:var(--color-borderc)]">
+                <button id="loginTab" class="flex-1 py-4 text-center font-medium text-white bg-[#823836]">Login</button>
+                <button id="registerTab" class="flex-1 py-4 text-center font-medium text-[color:var(--color-textc)] bg-white">Register</button>
+            </div>
+
+            <div class="p-8">
+                <!-- Login Form -->
+                <div id="loginForm" class="form-container active-form">
+                    <h2 class="text-2xl font-bold mb-6 text-[color:var(--color-textc)]">Welcome Back</h2>
+                    <form class="space-y-4">
+                        <div>
+                            <label for="loginEmail" class="block mb-1">Email <span class="text-red-600">*</span></label>
+                            <input type="email" id="loginEmail" name="loginEmail" placeholder="Your email"
+                                class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                        </div>
+
+                        <div>
+                            <label for="loginPassword" class="block mb-1">Password <span class="text-red-600">*</span></label>
+                            <input type="password" id="loginPassword" name="loginPassword" placeholder="Your password"
+                                class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <input type="checkbox" id="rememberMe" name="rememberMe"
+                                    class="w-4 h-4 border-[color:var(--color-borderc)] rounded-sm" />
+                                <label for="rememberMe" class="text-sm text-[color:var(--color-textc)]">Remember me</label>
+                            </div>
+
+                            <a href="#" id="forgotPasswordLink"
+                                class="text-sm text-[color:var(--color-button)] hover:underline">Forgot Password?</a>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="submit"
+                                class="w-full bg-[#823836] text-white py-3 rounded-md hover:bg-[color:var(--color-button-hover)] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[color:var(--color-button)]">
+                                Login
+                            </button>
+                        </div>
+
+                        <div class="text-center text-sm text-[color:var(--color-secondary)] pt-4">
+                            Don't have an account? <a href="#" id="showRegister"
+                                class="text-[color:var(--color-button)] font-medium hover:underline">Register now</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Forgot Password Form -->
+                <div id="forgotPasswordForm" class="form-container hidden inactive-form">
+                    <h2 class="text-2xl font-bold mb-6 text-[color:var(--color-textc)]">Reset Password</h2>
+                    <form class="space-y-4">
+                        <div>
+                            <label for="resetEmail" class="block mb-1">Email <span class="text-red-600">*</span></label>
+                            <input type="email" id="resetEmail" name="resetEmail" placeholder="Your email address"
+                                class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                        </div>
+
+                        <p class="text-sm text-[color:var(--color-secondary)]">
+                            Enter your email address and we'll send you a link to reset your password.
+                        </p>
+
+                        <div class="pt-4">
+                            <button type="submit"
+                                class="w-full bg-[color:var(--color-button)] text-white py-3 rounded-md hover:bg-[color:var(--color-button-hover)] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[color:var(--color-button)]">
+                                Send Reset Link
+                            </button>
+                        </div>
+
+                        <div class="text-center text-sm text-[color:var(--color-secondary)] pt-4">
+                            Remember your password? <a href="#" id="backToLogin"
+                                class="text-[color:var(--color-button)] font-medium hover:underline">Back to login</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Registration Form -->
+                <div id="registerForm" class="form-container hidden inactive-form">
+                    <h2 class="text-2xl font-bold mb-6 text-[color:var(--color-textc)]">Create Account</h2>
+                    <form class="space-y-4 text-[color:var(--color-textc)] font-sans text-sm">
+                        <div>
+                            <label for="accountType" class="block mb-1">Account Type <span class="text-red-600">*</span></label>
+                            <select id="accountType" name="accountType"
+                                class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]"
+                                onchange="toggleFields()">
+                                <option value="licensedStylist">Licensed Stylist</option>
+                                <option value="salonOwner">Salon Owner</option>
+                                <option value="regularCustomer">Regular Customer</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-3">
+                            <div>
+                                <label for="firstName" class="block mb-1">First Name <span class="text-red-600">*</span></label>
+                                <input type="text" id="firstName" name="firstName" placeholder="First Name"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                            </div>
+                            <div>
+                                <label for="lastName" class="block mb-1">Last Name <span class="text-red-600">*</span></label>
+                                <input type="text" id="lastName" name="lastName" placeholder="Last Name"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <input type="text" id="preferredName" name="preferredName" placeholder="Preferred Name/Nickname"
+                                class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-3">
+                            <div>
+                                <label for="username" class="block mb-1">Username <span class="text-red-600">*</span></label>
+                                <input type="text" id="username" name="username" placeholder="Username"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                            </div>
+                            <div>
+                                <label for="password" class="block mb-1">Password <span class="text-red-600">*</span></label>
+                                <input type="password" id="password" name="password" placeholder="Password"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-1 gap-x-4 gap-y-3">
+                            <div>
+                                <label for="email" class="block mb-1">Email <span class="text-red-600">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="Email"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-3">
+                            <div>
+                                <label for="hearAbout" class="block mb-1">How did you hear about us <span
+                                        class="text-red-600">*</span></label>
+                                <select id="hearAbout" name="hearAbout"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]">
+                                    <option>Stylist</option>
+                                    <option>Client</option>
+                                    <option>Media</option>
+                                    <option>Distributor</option>
+                                    <option>Ad</option>
+                                    <option>Social</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div id="referral" class="regularCustomerOnly hidden">
+                                <label for="referralName" class="block mb-1">Referral: <span
+                                        class="text-red-600">*</span></label>
+                                <input type="text" id="referralName" name="referralName" placeholder="Enter stylist name"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                            </div>
+
+                            <div id="cosmetologyLicenseNumberField" class="hidden">
+                                <label for="licenseNumber" class="block mb-1">Cosmetology License Number <span
+                                        class="text-red-600">*</span></label>
+                                <input type="text" id="licenseNumber" name="licenseNumber"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                            </div>
+                            <div id="businessNumberField" class="hidden">
+                                <label for="businessNumber" class="block mb-1">Business Number <span
+                                        class="text-red-600">*</span></label>
+                                <input type="text" id="businessNumber" name="businessNumber"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]" />
+                            </div>
+                        </div>
+
+                        <div id="licensedStateZipFields" class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-3">
+                            <div>
+                                <label for="licensedState" class="block mb-1">Licensed State <span
+                                        class="text-red-600">*</span></label>
+                                <select id="licensedState" name="licensedState"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]"
+                                    onchange="updateZipCode()">
+                                    <option value="">Select State</option>
+                                    <option value="Alabama">Alabama</option>
+                                    <option value="Alaska">Alaska</option>
+                                    <option value="Arizona">Arizona</option>
+                                    <option value="Arkansas">Arkansas</option>
+                                    <option value="California">California</option>
+                                    <option value="Colorado">Colorado</option>
+                                    <option value="Connecticut">Connecticut</option>
+                                    <option value="Delaware">Delaware</option>
+                                    <option value="Florida">Florida</option>
+                                    <option value="Georgia">Georgia</option>
+                                    <option value="Hawaii">Hawaii</option>
+                                    <option value="Idaho">Idaho</option>
+                                    <option value="Illinois">Illinois</option>
+                                    <option value="Indiana">Indiana</option>
+                                    <option value="Iowa">Iowa</option>
+                                    <option value="Kansas">Kansas</option>
+                                    <option value="Kentucky">Kentucky</option>
+                                    <option value="Louisiana">Louisiana</option>
+                                    <option value="Maine">Maine</option>
+                                    <option value="Maryland">Maryland</option>
+                                    <option value="Massachusetts">Massachusetts</option>
+                                    <option value="Michigan">Michigan</option>
+                                    <option value="Minnesota">Minnesota</option>
+                                    <option value="Mississippi">Mississippi</option>
+                                    <option value="Missouri">Missouri</option>
+                                    <option value="Montana">Montana</option>
+                                    <option value="Nebraska">Nebraska</option>
+                                    <option value="Nevada">Nevada</option>
+                                    <option value="New Hampshire">New Hampshire</option>
+                                    <option value="New Jersey">New Jersey</option>
+                                    <option value="New Mexico">New Mexico</option>
+                                    <option value="New York">New York</option>
+                                    <option value="North Carolina">North Carolina</option>
+                                    <option value="North Dakota">North Dakota</option>
+                                    <option value="Ohio">Ohio</option>
+                                    <option value="Oklahoma">Oklahoma</option>
+                                    <option value="Oregon">Oregon</option>
+                                    <option value="Pennsylvania">Pennsylvania</option>
+                                    <option value="Rhode Island">Rhode Island</option>
+                                    <option value="South Carolina">South Carolina</option>
+                                    <option value="South Dakota">South Dakota</option>
+                                    <option value="Tennessee">Tennessee</option>
+                                    <option value="Texas">Texas</option>
+                                    <option value="Utah">Utah</option>
+                                    <option value="Vermont">Vermont</option>
+                                    <option value="Virginia">Virginia</option>
+                                    <option value="Washington">Washington</option>
+                                    <option value="West Virginia">West Virginia</option>
+                                    <option value="Wisconsin">Wisconsin</option>
+                                    <option value="Wyoming">Wyoming</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="zipCode" class="block mb-1">Zip Code <span class="text-red-600">*</span></label>
+                                <input type="text" id="zipCode" name="zipCode" placeholder="Zip Code"
+                                    class="w-full rounded-md border-[1.5px] border-[color:var(--color-borderc)] bg-white text-[color:var(--color-textc)] px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-borderc)]"
+                                    list="zipCodes" />
+                                <datalist id="zipCodes"></datalist>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-2 text-[color:var(--color-textc)]">
+                            <input type="checkbox" id="joinSociety" name="joinSociety"
+                                class="w-4 h-4 border-[color:var(--color-borderc)] rounded-sm" />
+                            <label for="joinSociety" class="select-none">Join Sphynx Secret Hair Society!</label>
+                        </div>
+
+                        <!-- Register Button -->
+                        <div class="pt-4">
+                            <button type="submit"
+                                class="w-full bg-[#823836] text-white py-3 rounded-md hover:bg-[color:var(--color-button-hover)] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[color:var(--color-button)]">
+                                Register
+                            </button>
+                        </div>
+
+                        <div class="text-center text-sm text-[color:var(--color-secondary)] pt-4">
+                            Already have an account? <a href="#" id="showLogin"
+                                class="text-[color:var(--color-button)] font-medium hover:underline">Login here</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form toggling functionality
+        const loginForm = document.getElementById('loginForm');
+        const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+        const registerForm = document.getElementById('registerForm');
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+        const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+        const backToLogin = document.getElementById('backToLogin');
+
+        // Function to reset dropdown when switching to register form
+        function resetAccountTypeDropdown() {
+            const accountTypeDropdown = document.getElementById('accountType');
+            accountTypeDropdown.value = "licensedStylist";
+            toggleFields(); 
+        }
+
+        function showForm(formToShow) {
+            // Hide all forms
+            [loginForm, forgotPasswordForm, registerForm].forEach(form => {
+                form.classList.add('hidden');
+                form.classList.remove('active-form');
+                form.classList.add('inactive-form');
+            });
+
+            // Show the requested form
+            formToShow.classList.remove('hidden');
+            setTimeout(() => {
+                formToShow.classList.remove('inactive-form');
+                formToShow.classList.add('active-form');
+            }, 10);
+
+            // Update tabs
+            if (formToShow === loginForm || formToShow === forgotPasswordForm) {
+                loginTab.classList.add('bg-[#823836]', 'text-white');
+                loginTab.classList.remove('bg-white', 'text-[#823836]');
+                registerTab.classList.add('bg-white', 'text-[#823836]');
+                registerTab.classList.remove('bg-[#823836]', 'text-white');
+            } else {
+                registerTab.classList.add('bg-[#823836]', 'text-white');
+                registerTab.classList.remove('bg-white', 'text-[#823836]');
+                loginTab.classList.add('bg-white', 'text-[#823836]');
+                loginTab.classList.remove('bg-[#823836]', 'text-white');
+            }
+
+            // If the Register form is being shown, reset the dropdown
+            if (formToShow === registerForm) {
+                resetAccountTypeDropdown();
+            }
+        }
+
+        // Event listeners
+        loginTab.addEventListener('click', () => showForm(loginForm));
+        registerTab.addEventListener('click', () => showForm(registerForm));
+        showRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            showForm(registerForm);
+        });
+        showLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            showForm(loginForm);
+        });
+        forgotPasswordLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showForm(forgotPasswordForm);
+        });
+        backToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            showForm(loginForm);
+        });
+
+        // Form field visibility logic
+        function toggleFields() {
+            const accountType = document.getElementById("accountType").value;
+            const cosmetologyLicenseField = document.getElementById("cosmetologyLicenseNumberField");
+            const businessNumberField = document.getElementById("businessNumberField");
+            const regularCustomerFields = document.getElementsByClassName("regularCustomerId");
+            const referralField = document.getElementById("referral");
+            const licensedStateZipDiv = document.getElementById("licensedStateZipFields");
+
+            // Show/hide license fields based on account type
+            if (accountType === "licensedStylist") {
+                cosmetologyLicenseField.classList.remove("hidden");
+                businessNumberField.classList.add("hidden");
+                referralField.classList.add("hidden");
+            } else if (accountType === "salonOwner") {
+                cosmetologyLicenseField.classList.add("hidden");
+                businessNumberField.classList.remove("hidden");
+                referralField.classList.add("hidden");
+            } else {
+                cosmetologyLicenseField.classList.add("hidden");
+                businessNumberField.classList.add("hidden");
+                referralField.classList.remove("hidden");
+            }
+
+            // Show/hide licensed state and zip code fields (only for regularCustomer)
+            if (accountType === "regularCustomer") {
+                if (licensedStateZipDiv) {
+                    licensedStateZipDiv.classList.add("hidden");
+                }
+            } else {
+                if (licensedStateZipDiv) {
+                    licensedStateZipDiv.classList.remove("hidden");
+                }
+            }
+
+            // Show/hide any true regular customer-only fields
+            for (let i = 0; i < regularCustomerFields.length; i++) {
+                if (accountType === "regularCustomer") {
+                    regularCustomerFields[i].classList.remove("hidden");
+                } else {
+                    regularCustomerFields[i].classList.add("hidden");
+                }
+            }
+        }
+
+        // Placeholder for zip code update function
+        function updateZipCode() {
+            // Implement zip code population logic here if needed
+        }
+
+        // Initialize based on default value
+        toggleFields();
+
+        // Ensure login form is shown by default on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            showForm(loginForm);
+        });
+    </script> 
+    
+    <style>
+        :root {
+            --color-bgc: #ddc9bb;
+            --color-textc: #823836;
+            --color-borderc: #823836;
+            --color-button: #823836;
+            --color-button-hover: #823836;
+            --color-secondary: #9c7c8c;
+        }
+
+        .form-container {
+            transition: all 0.3s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .active-form {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .inactive-form {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    </style>
